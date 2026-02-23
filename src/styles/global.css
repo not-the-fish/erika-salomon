@@ -1,0 +1,254 @@
+/* Minimal professional theme */
+:root {
+	--color-text: #1a1a1a;
+	--color-text-muted: #555;
+	--color-accent: #2563eb;
+	--color-accent-hover: #1d4ed8;
+	--color-border: #e5e7eb;
+	--color-bg: #ffffff;
+	--font-sans: 'DM Sans', system-ui, sans-serif;
+	--max-width: 720px;
+	--space: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-sans);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	color: var(--color-text);
+	background: var(--color-bg);
+}
+
+.main {
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: var(--space) var(--space) 4rem;
+	min-height: 60vh;
+}
+
+/* Headshot */
+.headshot {
+	display: block;
+	border-radius: 0.5rem;
+	object-fit: cover;
+	margin-bottom: var(--space);
+}
+
+/* Hero (Home) and About: text wraps around portrait on the right */
+.hero,
+.about-intro {
+	display: flow-root; /* contains float */
+}
+
+/* Default: portrait on the right, text wraps left and below (rounded rectangle, not oval) */
+.hero .headshot--home,
+.about-intro .headshot--about {
+	float: right;
+	display: block;
+	margin-left: var(--space);
+	margin-bottom: var(--space);
+	margin-right: 0;
+	border-radius: 8px !important; /* rounded rectangle, overrides cache */
+}
+
+/* Narrow screens only: portrait stacks above text */
+@media (max-width: 599px) {
+	.hero .headshot--home,
+	.about-intro .headshot--about {
+		float: none;
+		margin-left: 0;
+		margin-bottom: var(--space);
+	}
+}
+
+a {
+	color: var(--color-accent);
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--color-accent-hover);
+	text-decoration: underline;
+}
+
+/* Header */
+.site-header {
+	border-bottom: 1px solid var(--color-border);
+}
+
+.nav {
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: var(--space);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space);
+}
+
+.nav-brand {
+	font-weight: 700;
+	font-size: 1.125rem;
+	color: var(--color-text);
+}
+
+.nav-brand:hover {
+	text-decoration: none;
+	color: var(--color-text);
+}
+
+.nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.nav-links a {
+	color: var(--color-text-muted);
+	font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+/* Footer */
+.site-footer {
+	border-top: 1px solid var(--color-border);
+	margin-top: auto;
+	padding: var(--space);
+	max-width: var(--max-width);
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+	color: var(--color-text-muted);
+	font-size: 0.9375rem;
+}
+
+.footer-nav ul {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+	margin: 0 0 0.5rem;
+	padding: 0;
+}
+
+.footer-nav a {
+	color: var(--color-text-muted);
+}
+
+.footer-contact {
+	margin: 0 0 0.25rem;
+}
+
+.footer-copy {
+	margin: 0;
+	font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+	.nav {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.nav-links {
+		gap: 0.75rem;
+	}
+	.main {
+		padding-left: var(--space);
+		padding-right: var(--space);
+	}
+	.main :global(h1) {
+		font-size: 1.5rem;
+	}
+}
+
+/* Typography in main */
+.main :global(h1) {
+	font-size: 1.75rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 1rem;
+	line-height: 1.25;
+}
+
+.main :global(h2) {
+	font-size: 1.375rem;
+	font-weight: 600;
+	margin-top: 2rem;
+	margin-bottom: 0.75rem;
+}
+
+.main :global(h3) {
+	font-size: 1.125rem;
+	font-weight: 600;
+	margin-top: 1.5rem;
+	margin-bottom: 0.5rem;
+}
+
+.main :global(p) {
+	margin-top: 0;
+	margin-bottom: 1rem;
+}
+
+.main :global(ul),
+.main :global(ol) {
+	margin-top: 0;
+	margin-bottom: 1rem;
+	padding-left: 1.5rem;
+}
+
+.main :global(li + li) {
+	margin-top: 0.25rem;
+}
+
+.main :global(hr) {
+	border: none;
+	border-top: 1px solid var(--color-border);
+	margin: 2rem 0;
+}
+
+/* Utility */
+.lead {
+	font-size: 1.125rem;
+	color: var(--color-text-muted);
+}
+
+.btn {
+	display: inline-block;
+	padding: 0.625rem 1.25rem;
+	font-weight: 600;
+	font-size: 1rem;
+	color: var(--color-bg);
+	background: var(--color-accent);
+	border: none;
+	border-radius: 0.375rem;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.btn:hover {
+	background: var(--color-accent-hover);
+	color: var(--color-bg);
+	text-decoration: none;
+}

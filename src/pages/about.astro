@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import headshot from '../assets/erika-headshot.png';
+---
+
+<Layout title="About" description="Erika Salomon — data leader and consultant for mission-driven organizations. Chicago, IL.">
+	<div class="about-intro">
+		<img src={typeof headshot === 'string' ? headshot : headshot.src} alt="Erika Salomon" class="headshot headshot--about" width="280" height="350" />
+		<h1>About</h1>
+		<p class="lead">
+			I’m Erika (they/them), a data leader and consultant based in Chicago, IL.
+		</p>
+		<p>
+			I help mission-driven organizations develop their analytic practices by building collaborative and highly effective teams, roadmapping and prioritizing projects, and applying predictive modeling, experimentation, and causal inference. I have 15+ years of experience conducting research and applying models in public sector, nonprofit, academic, and for-profit settings.
+		</p>
+		<p>
+			I’m experienced in delivering research to expert and non-expert audiences via presentations, professional publications, social media, and blogs. I’ve published in high-impact journals and delivered award-winning presentations at research conferences.
+		</p>
+		<p>
+			At <strong>Shopify</strong>, I worked with the Talent Systems team on compensation, internal support, and performance management. I’ve built experimentation and causal inference practices at <strong>eSpark Learning</strong>, developed the data science function at <strong>Medic</strong>, and been a <strong>Data Science for Social Good (DSSG)</strong> Fellow and Data Scientist at the University of Chicago’s Center for Data Science and Public Policy—working with governments on predictive models and service delivery. I hold a <strong>PhD in social psychology</strong> from the University of Illinois and continue to volunteer for DSSG and contribute to open-source data science and engineering tools.
+		</p>
+		<p>
+			You can reach me at <a href="mailto:ecsalomon@gmail.com">ecsalomon@gmail.com</a> or <a href="/contact/">book a 30-minute intro call</a>.
+		</p>
+	</div>
+</Layout>

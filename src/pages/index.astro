@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import headshot from '../assets/erika-headshot.png';
+---
+
+<Layout title="Home" description="Boutique consulting for mission-driven organizations: data engineering, analytics, program evaluation, and data strategy.">
+	<div class="hero">
+		<img src={typeof headshot === 'string' ? headshot : headshot.src} alt="Erika Salomon" class="headshot headshot--home" width="160" height="200" />
+		<h1>Erika Salomon</h1>
+		<p class="lead">
+			Data leader helping mission-driven organizations develop their analytic practices—through collaborative teams, roadmapping, predictive modeling, experimentation, and causal inference.
+		</p>
+		<p>
+			I run a boutique consulting practice supporting nonprofits, governments, and social enterprises with their data needs: data and analytics engineering, data analytics and data science, program evaluation and impact measurement, and data strategy and team building.
+		</p>
+		<p>
+			With 15+ years of experience in public sector, nonprofit, academic, and for-profit settings, I help leaders make data-informed decisions and deliver research to expert and non-expert audiences.
+		</p>
+		<p>
+			<a href="/contact/" class="btn">Get in touch</a>
+		</p>
+	</div>
+</Layout>
